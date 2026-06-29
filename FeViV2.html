@@ -1,0 +1,644 @@
+html id="futureview_v2"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FutureView.AI</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    header h1 {
+      font-size: 52px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+    }
+
+    .start-btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .start-btn:hover {
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .analysis-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #334155;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    .progress-bar {
+      background: #334155;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      height: 22px;
+      background: #3b82f6;
+      width: 0%;
+      text-align: center;
+      font-size: 12px;
+      line-height: 22px;
+    }
+
+    footer {
+      background: #020617;
+      padding: 30px;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 150px;
+    }
+  </style>
+</head>
+
+<body>
+
+<img src="logo.png" alt="Logo" class="logo">
+
+<header>
+  <h1>FutureView.AI</h1>
+
+  <p>
+    AI-powered career and university guidance platform
+    designed to help students explore educational pathways,
+    scholarship opportunities, and career development strategies.
+  </p>
+
+  <button class="start-btn" onclick="scrollToForm()">
+    Start Analysis
+  </button>
+</header>
+
+<div class="container">
+
+  <!-- FORM -->
+
+  <div class="card" id="form-section">
+
+    <h2>User Profile Form</h2>
+
+    <input type="text" id="name" placeholder="Name" />
+
+    <input type="number" id="age" placeholder="Age" />
+
+    <input type="text" id="country" placeholder="Country" />
+
+    <input type="number" step="0.1" id="gpa" placeholder="GPA / Grades" />
+
+    <input type="number" step="0.1" id="ielts" placeholder="IELTS / English Level" />
+
+    <input type="text" id="subjects" placeholder="Favorite Subjects" />
+
+    <input type="text" id="fields" placeholder="Interested Fields" />
+
+    <input type="text" id="budget" placeholder="Budget Level (Low / Medium / High)" />
+
+    <input type="text" id="preferredCountries" placeholder="Preferred Countries" />
+
+    <textarea id="olympiads" placeholder="Olympiads"></textarea>
+
+    <textarea id="projects" placeholder="Projects"></textarea>
+
+    <textarea id="volunteering" placeholder="Volunteering"></textarea>
+
+    <textarea id="description" placeholder="Personal Description"></textarea>
+
+    <textarea id="goals" placeholder="Goals"></textarea>
+
+    <button onclick="generateAnalysis()">
+      Analyze Profile
+    </button>
+
+  </div>
+
+  <!-- ANALYSIS -->
+
+  <div class="card">
+
+    <h2>AI Analysis</h2>
+
+    <canvas id="radarChart"></canvas>
+
+    <div class="analysis-box" id="analysisText">
+      Waiting for analysis...
+    </div>
+
+    <h3>Scholarship Probability</h3>
+
+    <div class="progress-bar">
+      <div class="progress" id="scholarshipBar">0%</div>
+    </div>
+
+    <h3>Career Compatibility</h3>
+
+    <div class="progress-bar">
+      <div class="progress" id="careerBar">0%</div>
+    </div>
+
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+
+  <div class="card">
+
+    <h2>AI Recommendations</h2>
+
+    <ul id="recommendations">
+      <li>Recommendations will appear here.</li>
+    </ul>
+
+  </div>
+
+  <!-- ASK AI -->
+
+  <div class="card">
+
+    <h2>Ask FutureView.AI</h2>
+
+    <input type="text" id="question" placeholder="Ask something..." />
+
+    <button onclick="answerQuestion()">
+      Ask AI
+    </button>
+
+    <div class="analysis-box" id="aiAnswer">
+      AI response will appear here.
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>FutureView.AI | Hackathon Project</p>
+  <p>Team: ComfortProfession</p>
+  <p>Educational prototype for career guidance.</p>
+</footer>
+
+<script>
+
+function scrollToForm() {
+  document.getElementById("form-section")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+let radarChart;
+
+function generateAnalysis() {
+
+  const name =
+    document.getElementById("name").value;
+
+  const fields =
+    document.getElementById("fields").value.toLowerCase();
+
+  const countries =
+    document.getElementById("preferredCountries").value.toLowerCase();
+
+  const budget =
+    document.getElementById("budget").value.toLowerCase();
+
+  const ielts =
+    parseFloat(document.getElementById("ielts").value) || 0;
+
+  const gpa =
+    parseFloat(document.getElementById("gpa").value) || 0;
+
+  const projects =
+    document.getElementById("projects").value;
+
+  const olympiads =
+    document.getElementById("olympiads").value;
+
+  const volunteering =
+    document.getElementById("volunteering").value;
+
+  let academicScore = 60;
+  let englishScore = 50;
+  let projectScore = 45;
+  let leadershipScore = 50;
+  let technicalScore = 50;
+  let softSkills = 70;
+
+  let recommendations = [];
+
+  // IELTS
+
+  if (ielts >= 7.5) {
+    englishScore = 95;
+  } else if (ielts >= 6.5) {
+    englishScore = 82;
+  } else if (ielts >= 5.5) {
+    englishScore = 68;
+    recommendations.push(
+      "Improving IELTS may significantly expand international opportunities."
+    );
+  } else {
+    englishScore = 45;
+    recommendations.push(
+      "English proficiency should be strengthened for global education programs."
+    );
+  }
+
+  // GPA
+
+  if (gpa >= 4.5) {
+    academicScore = 92;
+  } else if (gpa >= 4.0) {
+    academicScore = 78;
+  } else {
+    academicScore = 60;
+    recommendations.push(
+      "Academic consistency may improve scholarship competitiveness."
+    );
+  }
+
+  // Projects
+
+  if (projects.length > 20) {
+    projectScore += 25;
+  } else {
+    recommendations.push(
+      "Building practical projects may strengthen your profile."
+    );
+  }
+
+  // Olympiads
+
+  if (olympiads.length > 10) {
+    academicScore += 5;
+    leadershipScore += 5;
+  }
+
+  // Volunteering
+
+  if (volunteering.length > 10) {
+    softSkills += 10;
+    leadershipScore += 10;
+  }
+
+  // Field analysis
+
+  if (
+    fields.includes("data") ||
+    fields.includes("ai") ||
+    fields.includes("computer") ||
+    fields.includes("programming") ||
+    fields.includes("software")
+  ) {
+    technicalScore = 88;
+
+    recommendations.push(
+      "Technical portfolio development through GitHub projects is recommended."
+    );
+  }
+
+  if (
+    fields.includes("business") ||
+    fields.includes("economics") ||
+    fields.includes("management")
+  ) {
+    leadershipScore += 12;
+    softSkills += 8;
+  }
+
+  if (
+    fields.includes("design") ||
+    fields.includes("art")
+  ) {
+    softSkills += 5;
+
+    recommendations.push(
+      "Creative portfolio presentation may improve opportunities."
+    );
+  }
+
+  // Scholarship chance
+
+  let scholarshipChance = Math.floor(
+    (
+      academicScore +
+      englishScore +
+      projectScore
+    ) / 3
+  );
+
+  if (budget.includes("low")) {
+    scholarshipChance += 10;
+
+    recommendations.push(
+      "Scholarship-oriented university programs should be prioritized."
+    );
+  }
+
+  if (scholarshipChance > 95) {
+    scholarshipChance = 95;
+  }
+
+  // Career compatibility
+
+  let careerCompatibility = Math.floor(
+    (
+      academicScore +
+      englishScore +
+      technicalScore +
+      softSkills
+    ) / 4
+  );
+
+  // Country analysis
+
+  let countryMatch =
+    "Your profile demonstrates potential for international education opportunities.";
+
+  if (countries.includes("japan")) {
+    countryMatch +=
+      "<br><br><b>Japan:</b> strong technical preparation and academic performance may improve competitiveness.";
+  }
+
+  if (
+    countries.includes("usa") ||
+    countries.includes("america")
+  ) {
+    countryMatch +=
+      "<br><br><b>USA:</b> universities often evaluate extracurricular activities, essays, and leadership.";
+  }
+
+  if (countries.includes("singapore")) {
+    countryMatch +=
+      "<br><br><b>Singapore:</b> highly competitive admissions with strong academic expectations.";
+  }
+
+  if (
+    countries.includes("uk") ||
+    countries.includes("england")
+  ) {
+    countryMatch +=
+      "<br><br><b>United Kingdom:</b> academic focus and subject specialization are important.";
+  }
+
+  if (countries.includes("germany")) {
+    countryMatch +=
+      "<br><br><b>Germany:</b> STEM-oriented preparation may improve opportunities.";
+  }
+
+  if (countries.includes("china")) {
+    countryMatch +=
+      "<br><br><b>China:</b> international scholarship programs may provide accessible opportunities.";
+  }
+
+  if (
+    countries.includes("korea") ||
+    countries.includes("south korea")
+  ) {
+    countryMatch +=
+      "<br><br><b>South Korea:</b> competitive programs often value discipline and preparation.";
+  }
+
+  if (countries.includes("canada")) {
+    countryMatch +=
+      "<br><br><b>Canada:</b> balanced academic and extracurricular profiles are valuable.";
+  }
+
+  if (countries.includes("kazakhstan")) {
+    countryMatch +=
+      "<br><br><b>Kazakhstan:</b> regional scholarship opportunities may provide strong educational pathways.";
+  }
+
+  // Analysis text
+
+  document.getElementById("analysisText").innerHTML = `
+    <h3>Hello, ${name}</h3>
+
+    <p>
+      FutureView.AI analyzed your educational and career profile.
+    </p>
+
+    <p>
+      Recommended field focus:
+      <b>${fields}</b>
+    </p>
+
+    <p>
+      ${countryMatch}
+    </p>
+
+    <p>
+      Main strengths:
+      adaptability, learning potential, academic direction.
+    </p>
+
+    <p>
+      Areas for improvement:
+      practical experience, portfolio depth, international readiness.
+    </p>
+
+    <p>
+      Suggested roadmap:
+      English Development → Projects → Portfolio → Networking → University Applications
+    </p>
+  `;
+
+  // Progress bars
+
+  document.getElementById("scholarshipBar").style.width =
+    scholarshipChance + "%";
+
+  document.getElementById("scholarshipBar").innerHTML =
+    scholarshipChance + "%";
+
+  document.getElementById("careerBar").style.width =
+    careerCompatibility + "%";
+
+  document.getElementById("careerBar").innerHTML =
+    careerCompatibility + "%";
+
+  // Recommendations
+
+  const recommendationList =
+    document.getElementById("recommendations");
+
+  recommendationList.innerHTML = "";
+
+  recommendations.forEach(rec => {
+    const li = document.createElement("li");
+    li.textContent = rec;
+    recommendationList.appendChild(li);
+  });
+
+  if (recommendations.length === 0) {
+    recommendationList.innerHTML =
+      "<li>Your profile appears balanced. Continue building experience and practical skills.</li>";
+  }
+
+  // Radar Chart
+
+  const ctx =
+    document.getElementById("radarChart");
+
+  if (radarChart) {
+    radarChart.destroy();
+  }
+
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: [
+        'Academics',
+        'English',
+        'Projects',
+        'Leadership',
+        'Technical Skills',
+        'Soft Skills'
+      ],
+      datasets: [{
+        label: 'Profile Analysis',
+        data: [
+          academicScore,
+          englishScore,
+          projectScore,
+          leadershipScore,
+          technicalScore,
+          softSkills
+        ],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      scales: {
+        r: {
+          min: 0,
+          max: 100
+        }
+      }
+    }
+  });
+
+}
+
+function answerQuestion() {
+
+  const question =
+    document.getElementById("question").value.toLowerCase();
+
+  let answer =
+    "Continue improving your portfolio, academic profile, and practical experience.";
+
+  if (question.includes("japan")) {
+    answer =
+      "Japan may require stronger technical projects and academic preparation.";
+  }
+
+  else if (
+    question.includes("project")
+  ) {
+    answer =
+      "Projects related to data analysis, AI, web development, or real-world problem solving may strengthen your profile.";
+  }
+
+  else if (
+    question.includes("scholarship")
+  ) {
+    answer =
+      "Scholarship opportunities are often influenced by academics, English proficiency, and extracurricular activities.";
+  }
+
+  else if (
+    question.includes("ielts")
+  ) {
+    answer =
+      "Improving IELTS may significantly increase international opportunities.";
+  }
+
+  document.getElementById("aiAnswer").innerHTML = answer;
+}
+
+</script>
+
+</body>
+</html>
+

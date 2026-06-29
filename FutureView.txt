@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FutureView.AI</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    header h1 {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .start-btn {
+      margin-top: 30px;
+      padding: 15px 30px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-size: 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      background: #334155;
+      color: white;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      background: #334155;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress {
+      height: 20px;
+      background: #3b82f6;
+      width: 0%;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    footer {
+      background: #020617;
+      padding: 30px;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    .analysis-box {
+      margin-top: 20px;
+      padding: 20px;
+      background: #334155;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<img src="logo.png" alt="Логотип"
+     style="position:absolute; top:20px; left:20px; width:150px;">
+
+<header>
+  <h1>FutureView.AI</h1>
+  <p>
+    Your personal AI-powered career and university analysis assistant.
+  </p>
+
+  <button class="start-btn" onclick="scrollToForm()">
+    Start Analysis
+  </button>
+</header>
+
+<div class="container">
+
+  <div class="card" id="form-section">
+
+    <h2>User Profile Form</h2>
+
+    <input type="text" id="name" placeholder="Name" />
+    <input type="number" id="age" placeholder="Age" />
+    <input type="text" id="country" placeholder="Country" />
+    <input type="text" id="gpa" placeholder="GPA / Grades" />
+    <input type="text" id="ielts" placeholder="IELTS / English Level" />
+    <input type="text" id="subjects" placeholder="Favorite Subjects" />
+    <input type="text" id="fields" placeholder="Interested Fields" />
+    <input type="text" id="budget" placeholder="Budget Level" />
+    <input type="text" id="preferredCountries" placeholder="Preferred Countries" />
+
+    <textarea placeholder="Olympiads"></textarea>
+    <textarea placeholder="Projects"></textarea>
+    <textarea placeholder="Volunteering"></textarea>
+    <textarea placeholder="Personal Description"></textarea>
+    <textarea placeholder="Goals"></textarea>
+
+    <button onclick="generateAnalysis()">Analyze Profile</button>
+
+  </div>
+
+  <div class="card">
+
+    <h2>AI Analysis</h2>
+
+    <canvas id="radarChart"></canvas>
+
+    <div class="analysis-box" id="analysisText">
+      Waiting for analysis...
+    </div>
+
+    <h3>Scholarship Probability</h3>
+
+    <div class="progress-bar">
+      <div class="progress" id="scholarshipBar">0%</div>
+    </div>
+
+    <h3>Career Compatibility</h3>
+
+    <div class="progress-bar">
+      <div class="progress" id="careerBar">0%</div>
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>AI Recommendations</h2>
+
+    <ul id="recommendations">
+      <li>Improve IELTS score</li>
+      <li>Build technical portfolio</li>
+      <li>Participate in hackathons</li>
+      <li>Learn Python</li>
+    </ul>
+
+  </div>
+
+  <div class="card">
+
+    <h2>Ask FutureView.AI</h2>
+
+    <input type="text" id="question" placeholder="Ask something..." />
+
+    <button onclick="answerQuestion()">Ask AI</button>
+
+    <div class="analysis-box" id="aiAnswer">
+      AI response will appear here.
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>FutureView.AI | Hackathon Project</p>
+  <p>Team Members: ComfortProfession</p>
+  <p>Contacts: comfortprofession@email.com</p>
+</footer>
+
+<script>
+
+function scrollToForm() {
+  document.getElementById("form-section")
+    .scrollIntoView({ behavior: "smooth" });
+}
+
+let radarChart;
+
+function generateAnalysis() {
+
+  const name = document.getElementById("name").value;
+  const fields = document.getElementById("fields").value;
+  const ielts = document.getElementById("ielts").value;
+
+  document.getElementById("analysisText").innerHTML = `
+    <h3>Hello, ${name}</h3>
+
+    <p>
+      Based on your profile, FutureView.AI recommends exploring
+      fields related to <b>${fields}</b>.
+    </p>
+
+    <p>
+      Your current profile shows strong potential for international
+      education and scholarship opportunities.
+    </p>
+
+    <p>
+      Main strengths:
+      motivation, academic interest, adaptability.
+    </p>
+
+    <p>
+      Main weaknesses:
+      improve IELTS, technical portfolio, practical experience.
+    </p>
+
+    <p>
+      Suggested roadmap:
+      IELTS → Python → Projects → Hackathons → University Applications
+    </p>
+  `;
+
+  document.getElementById("scholarshipBar").style.width = "72%";
+  document.getElementById("scholarshipBar").innerHTML = "72%";
+
+  document.getElementById("careerBar").style.width = "84%";
+  document.getElementById("careerBar").innerHTML = "84%";
+
+  const ctx = document.getElementById('radarChart');
+
+  if (radarChart) {
+    radarChart.destroy();
+  }
+
+  radarChart = new Chart(ctx, {
+    type: 'radar',
+    data: {
+      labels: [
+        'Academics',
+        'English(Foreign)',
+        'Projects',
+        'Leadership',
+        'Technical Skills',
+        'Soft Skills'
+      ],
+      datasets: [{
+        label: 'Profile Analysis',
+        data: [85, 65, 40, 55, 50, 90],
+        borderWidth: 2
+      }]
+    },
+    options: {
+      scales: {
+        r: {
+          min: 0,
+          max: 100
+        }
+      }
+    }
+  });
+}
+
+function answerQuestion() {
+
+  const question = document.getElementById("question").value;
+
+  let answer = "Focus on improving your English and technical portfolio.";
+
+  if (question.toLowerCase().includes("japan")) {
+    answer = "Japan is possible if you improve IELTS and build strong projects.";
+  }
+
+  if (question.toLowerCase().includes("project")) {
+    answer = "Data analysis and AI-related projects fit your profile best.";
+  }
+
+  document.getElementById("aiAnswer").innerHTML = answer;
+}
+
+</script>
+
+</body>
+</html>
